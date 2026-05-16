@@ -13,9 +13,15 @@ export default function ProcessSection() {
 
       <div className="process-grid">
         {process.map((item, index) => (
-          <article className="process-card" data-reveal key={item}>
-            <span>Step {index + 1}</span>
-            <h3>{item}</h3>
+          <article className="process-card" data-reveal key={item.id}>
+            <div className="process-image-wrapper">
+              <img src={item.image} alt={item.title} className="process-image" />
+              <div className="process-image-overlay" />
+            </div>
+            <div className="process-content" style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', gap: '36px', height: '100%', justifyContent: 'space-between' }}>
+              <span>Step {index + 1}</span>
+              <h3>{item.title}</h3>
+            </div>
           </article>
         ))}
       </div>

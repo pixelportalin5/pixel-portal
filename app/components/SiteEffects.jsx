@@ -99,31 +99,37 @@ export default function SiteEffects() {
         }
 
         const wallRect = wall.getBoundingClientRect();
-        const start = window.innerHeight * 0.92;
-        const end = window.innerHeight * 0.18;
+        const start = window.innerHeight * 1.1;
+        const end = window.innerHeight * 0.1;
         const rawProgress = (start - wallRect.top) / (start - end);
         const progress = Math.max(0, Math.min(1, rawProgress));
-        const delayedProgress = Math.max(0, Math.min(1, (progress - 0.24) / 0.76));
-        const eased = delayedProgress * delayedProgress * (3 - 2 * delayedProgress);
-        const textProgress = Math.max(0, Math.min(1, (delayedProgress - 0.06) / 0.78));
-        const collapse = 1 - eased;
+
+        const textProgress = Math.max(0, Math.min(1, (progress - 0.2) / 0.6));
+        const cardProgress = Math.max(0, Math.min(1, progress / 0.8));
+        const cardEased = cardProgress * cardProgress * (3 - 2 * cardProgress);
 
         setWallCopyState(textProgress);
 
-        if (collapse <= 0.001) return;
+        cards.forEach((card, index) => {
+          const directions = [
+            { x: -1, y: -1 },
+            { x: 1, y: -1 },
+            { x: 1, y: 1 },
+            { x: -1, y: 1 }
+          ];
+          const dir = directions[index % 4];
 
-        const wallCenterX = wallRect.left + wallRect.width / 2;
-        const wallCenterY = wallRect.top + wallRect.height / 2;
+          const pushOutX = dir.x * (window.innerWidth * 0.6);
+          const pushOutY = dir.y * (window.innerHeight * 0.6);
 
-        cards.forEach((card) => {
-          const cardRect = card.getBoundingClientRect();
-          const cardCenterX = cardRect.left + cardRect.width / 2;
-          const cardCenterY = cardRect.top + cardRect.height / 2;
-          const offsetX = (wallCenterX - cardCenterX) * collapse;
-          const offsetY = (wallCenterY - cardCenterY) * collapse;
+          const collapse = 1 - cardEased;
+          const currentX = pushOutX * collapse;
+          const currentY = pushOutY * collapse;
+          const currentRotate = (dir.x * 25) * collapse;
 
-          card.style.setProperty("--wall-card-offset-x", `${offsetX.toFixed(2)}px`);
-          card.style.setProperty("--wall-card-offset-y", `${offsetY.toFixed(2)}px`);
+          card.style.setProperty("--wall-card-offset-x", `${currentX.toFixed(2)}px`);
+          card.style.setProperty("--wall-card-offset-y", `${currentY.toFixed(2)}px`);
+          card.style.setProperty("--wall-card-scroll-rotate", `${currentRotate.toFixed(2)}deg`);
         });
       });
     }

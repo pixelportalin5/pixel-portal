@@ -1,5 +1,6 @@
 export const strategicServices = [
   {
+    id: "svc-algo",
     slug: "algorithmic-growth",
     title: "Algorithmic Growth",
     code: "01",
@@ -23,6 +24,7 @@ export const strategicServices = [
     metrics: ["LTV", "CAC", "ROAS", "Pipeline"],
   },
   {
+    id: "svc-cog",
     slug: "cognitive-seo",
     title: "Cognitive SEO",
     code: "02",
@@ -46,6 +48,7 @@ export const strategicServices = [
     metrics: ["Intent", "Entities", "Rankings", "Qualified traffic"],
   },
   {
+    id: "svc-omni",
     slug: "omnichannel-architecture",
     title: "Omnichannel Architecture",
     code: "03",
@@ -69,6 +72,7 @@ export const strategicServices = [
     metrics: ["Journey", "Retention", "Conversion", "Consistency"],
   },
   {
+    id: "svc-data",
     slug: "data-engineering",
     title: "Data Engineering",
     code: "04",
@@ -95,30 +99,63 @@ export const strategicServices = [
 
 export const testimonials = [
   {
-    initials: "A",
-    name: "Anjali Mehta",
-    role: "Digital marketing client",
-    copy: "Pixel Portal's SEO and social media strategy helped improve online visibility with a responsive, results-focused team.",
-  },
-  {
+    id: "test-rohit",
     initials: "R",
     name: "Rohit Sharma",
     role: "Website development client",
     copy: "The team delivered a modern, user-friendly website with thoughtful design details and a noticeable lift in customer inquiries.",
   },
   {
+    id: "test-anjali",
+    initials: "A",
+    name: "Anjali Mehta",
+    role: "Digital marketing client",
+    copy: "Pixel Portal's SEO and social media strategy helped improve online visibility with a responsive, results-focused team.",
+  },
+  {
+    id: "test-kavya",
+    initials: "K",
+    name: "Kavya Arora",
+    role: "Startup Founder",
+    copy: "The precision in their development process is unmatched. Pixel Portal translated our complex vision into a seamless, high-performance platform that our users absolutely love.",
+  },
+  {
+    id: "test-dev",
+    initials: "D",
+    name: "Dev Malhotra",
+    role: "E-commerce Brand Owner",
+    copy: "Our conversion rates doubled within weeks of launch. The aesthetic overhaul and optimized user flow delivered an immediate and measurable impact on our bottom line.",
+  },
+  {
+    id: "test-priya",
     initials: "P",
     name: "Priya Verma",
     role: "Growth client",
     copy: "From web design to digital marketing, Pixel Portal brought a data-led approach that helped scale traffic and business momentum.",
-  },
+  }
 ];
 
 export const process = [
-  "Understanding your goals",
-  "Design and development",
-  "Launch and optimization",
-  "Growth and support",
+  {
+    id: "proc-1",
+    title: "Understanding your goals",
+    image: "/images/process/step_1.png",
+  },
+  {
+    id: "proc-2",
+    title: "Design and development",
+    image: "/images/process/step_2.png",
+  },
+  {
+    id: "proc-3",
+    title: "Launch and optimization",
+    image: "/images/process/step_3.png",
+  },
+  {
+    id: "proc-4",
+    title: "Growth and support",
+    image: "/images/process/step_4.png",
+  },
 ];
 
 export function getServiceBySlug(slug) {

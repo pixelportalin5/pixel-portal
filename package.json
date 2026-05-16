@@ -3,16 +3,17 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 5173",
+    "dev": "next dev -p 9000",
     "build": "next build",
-    "start": "next start -p 5173"
+    "start": "next start -p 9000"
   },
   "dependencies": {
+    "gsap": "^3.15.0",
     "next": "^15.5.18",
     "react": "^19.2.6",
-    "react-dom": "^19.2.6"
+    "react-dom": "^19.2.6",
+    "three": "^0.184.0"
   },
-  "devDependencies": {},
   "overrides": {
     "postcss": "^8.5.10"
   }

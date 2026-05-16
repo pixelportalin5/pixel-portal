@@ -6,6 +6,7 @@ import ServicesSection from "./components/ServicesSection";
 import SiteEffects from "./components/SiteEffects";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
+import StatsSection from "./components/StatsSection";
 import TestimonialsSection from "./components/TestimonialsSection";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
 
       <main id="top">
         <HeroSection />
+        <StatsSection />
         <TestimonialsSection />
         <ServiceMarquee />
         <AboutSection />
